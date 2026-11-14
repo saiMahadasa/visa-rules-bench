@@ -1,0 +1,18 @@
+# Approved by Sai 2026-10-26. Full text of each FR document.
+# URLs copied from full_text_xml_url and pdf_url in the saved API JSON
+# (sources/raw/www.federalregister.gov/20261026T2002*_api_v1_documents_*.json).
+# 2025-23853
+https://www.federalregister.gov/documents/full_text/xml/2025/12/29/2025-23853.xml
+https://www.govinfo.gov/content/pkg/FR-2025-12-29/pdf/2025-23853.pdf
+# 2026-20955
+https://www.federalregister.gov/documents/full_text/xml/2026/10/14/2026-20955.xml
+https://www.govinfo.gov/content/pkg/FR-2026-10-14/pdf/2026-20955.pdf
+# 2026-20660
+https://www.federalregister.gov/documents/full_text/xml/2026/10/08/2026-20660.xml
+https://www.govinfo.gov/content/pkg/FR-2026-10-08/pdf/2026-20660.pdf
+# 2026-14439
+https://www.federalregister.gov/documents/full_text/xml/2026/07/17/2026-14439.xml
+https://www.govinfo.gov/content/pkg/FR-2026-07-17/pdf/2026-14439.pdf
+# 2026-18631
+https://www.federalregister.gov/documents/full_text/xml/2026/09/11/2026-18631.xml
+https://www.govinfo.gov/content/pkg/FR-2026-09-11/pdf/2026-18631.pdf

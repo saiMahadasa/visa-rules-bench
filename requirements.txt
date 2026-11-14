@@ -1,0 +1,10 @@
+requests==2.34.2
+beautifulsoup4==4.15.0
+python-dotenv==1.2.4
+pypdf==6.21.2
+inspect-ai==0.3.286
+bm25s==0.3.16
+openai==3.41.0
+google-genai==2.34.0
+anthropic==2.3.0
+matplotlib==3.11.2

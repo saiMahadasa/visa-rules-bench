@@ -1,0 +1,7 @@
+# Rehearsal model for visa-rules-bench (run_main.py --rehearsal only; not in the main model set).
+# Same weights as the Ollama library tag qwen3:4b; only the context window is set,
+# because Ollama's OpenAI-compatible API cannot set num_ctx per request
+# (https://docs.ollama.com/api/openai-compatibility).
+# Create with: ollama create vrb-qwen3-4b -f evals/Modelfile.qwen3-4b
+FROM qwen3:4b
+PARAMETER num_ctx 8192

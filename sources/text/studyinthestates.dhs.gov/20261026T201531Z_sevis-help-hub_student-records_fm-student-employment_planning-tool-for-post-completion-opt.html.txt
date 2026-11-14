@@ -1,0 +1,14 @@
+source_url: https://studyinthestates.dhs.gov/sevis-help-hub/student-records/fm-student-employment/planning-tool-for-post-completion-opt
+final_url: 
+raw_file: sources/raw/studyinthestates.dhs.gov/20261026T201531Z_sevis-help-hub_student-records_fm-student-employment_planning-tool-for-post-completion-opt.html
+raw_sha256: 39463132626f1a60ca4f0b6e47970e33fc16f516b21791de9bb717a4184b4f4a
+retrieved_at_utc: 2026-10-26T20:15:31Z
+page_last_updated: Last updated: February 6, 2025
+requested_as_of: 
+actual_as_of: 
+extracted_by: scripts/extract_text.py
+---
+Planning Tool for Post Completion OPT
+Last updated: February 6, 2025
+Quick Links:
+Planning Tool for Post Completion OPT

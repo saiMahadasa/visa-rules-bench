@@ -1,0 +1,15 @@
+# secrets
+.env
+
+# virtual environment
+.venv/
+
+# search index (rebuilt by scripts/build_index.py)
+index/
+
+# python
+__pycache__/
+*.pyc
+
+# check logs that contain an NVIDIA account identifier (kept locally, never committed)
+logs/private/

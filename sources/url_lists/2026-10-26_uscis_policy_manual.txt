@@ -1,0 +1,12 @@
+# Approved by Sai 2026-10-26. USCIS Policy Manual Volume 2 Part F and each chapter
+# linked from it (found with scripts/list_links.py). uscis.gov Crawl-delay: 10.
+https://www.uscis.gov/policy-manual/volume-2-part-f
+https://www.uscis.gov/policy-manual/volume-2-part-f-chapter-1
+https://www.uscis.gov/policy-manual/volume-2-part-f-chapter-2
+https://www.uscis.gov/policy-manual/volume-2-part-f-chapter-3
+https://www.uscis.gov/policy-manual/volume-2-part-f-chapter-4
+https://www.uscis.gov/policy-manual/volume-2-part-f-chapter-5
+https://www.uscis.gov/policy-manual/volume-2-part-f-chapter-6
+https://www.uscis.gov/policy-manual/volume-2-part-f-chapter-7
+https://www.uscis.gov/policy-manual/volume-2-part-f-chapter-8
+https://www.uscis.gov/policy-manual/volume-2-part-f-chapter-9

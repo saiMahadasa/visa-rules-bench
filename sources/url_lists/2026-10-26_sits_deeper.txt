@@ -1,0 +1,16 @@
+# Approved by Sai 2026-10-26. Study in the States pages one level below the STEM OPT pages
+# (found with scripts/list_links.py; labels from that listing).
+# A1, A2: Form I-983
+https://studyinthestates.dhs.gov/stem-opt-hub/additional-resources/form-i-983-overview
+https://studyinthestates.dhs.gov/stem-opt-hub/for-students/students-and-the-form-i-983
+# B1: unemployment days
+https://studyinthestates.dhs.gov/sevis-help-hub/student-records/fm-student-employment/unemployment-counter
+# C1: cap-gap
+https://studyinthestates.dhs.gov/sevis-help-hub/student-records/fm-status/f-1-cap-gap-extension
+# D1, D2, D3: post-completion OPT
+https://studyinthestates.dhs.gov/sevis-help-hub/student-records/fm-student-employment/f-1-optional-practical-training-opt
+https://studyinthestates.dhs.gov/sevis-help-hub/student-records/fm-student-employment/planning-tool-for-post-completion-opt
+https://studyinthestates.dhs.gov/training-opportunities-in-the-united-states
+# E1, E2: SEVP Portal
+https://studyinthestates.dhs.gov/sevp-portal-help
+https://studyinthestates.dhs.gov/sevis-help-hub/student-records/fm-student-employment/sevis-and-the-sevp-portal

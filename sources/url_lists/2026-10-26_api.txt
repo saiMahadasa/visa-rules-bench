@@ -1,0 +1,9 @@
+# Approved by Sai 2026-10-26. Endpoints: see notes/decisions.md.
+# eCFR version history, title 8 part 214
+https://www.ecfr.gov/api/versioner/v1/versions/title-8.json?part=214
+# Federal Register documents (JSON)
+https://www.federalregister.gov/api/v1/documents/2025-23853.json
+https://www.federalregister.gov/api/v1/documents/2026-20955.json
+https://www.federalregister.gov/api/v1/documents/2026-20660.json
+https://www.federalregister.gov/api/v1/documents/2026-14439.json
+https://www.federalregister.gov/api/v1/documents/2026-18631.json

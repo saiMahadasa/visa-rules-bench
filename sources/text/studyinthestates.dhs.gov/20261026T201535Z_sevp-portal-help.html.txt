@@ -1,0 +1,47 @@
+source_url: https://studyinthestates.dhs.gov/sevp-portal-help
+final_url: 
+raw_file: sources/raw/studyinthestates.dhs.gov/20261026T201535Z_sevp-portal-help.html
+raw_sha256: e83a13f98f2d6bbccd7e1ecb75ea3d933c4950429ab43b6113585c84630309e1
+retrieved_at_utc: 2026-10-26T20:15:35Z
+page_last_updated: 
+requested_as_of: 
+actual_as_of: 
+extracted_by: scripts/extract_text.py
+---
+The SEVP Portal is an important tool that lets F-1 students on post-completion optional practical training (OPT) and M-1 students participating in practical training meet their legal reporting requirements. Use the resources below to learn how to get started with the SEVP Portal and maintain information in the portal.
+Watch the SEVP Portal Help Videos
+View the SEVP Portal Help videos for step-by-step guides to navigating and updating the SEVP Portal.
+Watch the videos.
+Watch the SEVP Ask the Experts Webinar: SEVP Portal Follow-up
+Learn about recent SEVP Portal enhancements and answers to frequently asked questions in the SEVP Ask the Experts Webinar: SEVP Portal Follow-up.
+Watch the webinar.
+SEVP Portal Resources
+Getting Started
+With the SEVP Portal
+Do you want to learn more about the SEVP Portal? Get started with these resources.
+SEVP Portal Overview
+Create an SEVP Portal Account
+Make and Maintain User Password
+SEVP Portal Password Tips Sheet
+SEVP Portal User Guide
+SEVP Portal Email Notices to Students
+Maintain Information
+In the SEVP Portal
+Access these resources to learn more about navigating the SEVP Portal and uploading user information.
+Navigate the SEVP Portal
+Update User Profile
+Update Employer Information
+OPT Student Reporting Requirements
+Information
+For Schools
+Learn about how the SEVP Portal effects schools with these resources.
+Benefits of the SEVP Portal
+SEVIS Help Hub
+Broadcast Messages
+Additional Resources
+For the SEVP Portal
+For more information on the SEVP Portal, visit these resources.
+OPT Student Reporting Requirements
+SEVP Portal Videos
+SEVP Portal Infographic
+SEVP Portal Enhancements

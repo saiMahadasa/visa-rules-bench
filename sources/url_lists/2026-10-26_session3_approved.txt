@@ -1,0 +1,9 @@
+# Approved by Sai 2026-10-26 (Session 3 follow-up).
+# SEVP broadcast message announcing FR 2026-14439 (July 2026)
+https://www.ice.gov/doclib/sevis/pdf/bcm260702.pdf
+# Official annual CFR, Title 8, revised as of Jan 1, 2025: part 214 (XML and PDF)
+https://www.govinfo.gov/content/pkg/CFR-2025-title8-vol1/xml/CFR-2025-title8-vol1-part214.xml
+https://www.govinfo.gov/content/pkg/CFR-2025-title8-vol1/pdf/CFR-2025-title8-vol1-part214.pdf
+# FR 2024-29354 (H-1B modernization, 89 FR 103054); URLs from the FR API record
+https://www.federalregister.gov/documents/full_text/xml/2024/12/18/2024-29354.xml
+https://www.govinfo.gov/content/pkg/FR-2024-12-18/pdf/2024-29354.pdf

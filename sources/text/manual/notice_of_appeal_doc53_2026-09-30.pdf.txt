@@ -1,0 +1,59 @@
+source_url: https://www.courtlistener.com/docket/74661796/presidents-alliance-on-higher-education-and-immigration-v-united-states/
+final_url: 
+raw_file: sources/raw/manual/notice_of_appeal_doc53_2026-09-30.pdf
+raw_sha256: 93d19936d2a74761633d79f20ecff6283be3152cded5cd339d26cb1d705835a4
+retrieved_at_utc: 2026-10-27T03:35:36Z
+page_last_updated: 
+requested_as_of: 
+actual_as_of: 
+extracted_by: scripts/extract_text.py
+---
+[PDF page 1]
+UNITED STATES DISTRICT COURT
+FOR THE DISTRICT OF MASSACHUSETTS
+PRESIDENTS’ ALLIANCE ON HIGHER
+EDUCATION AND IMMIGRATION, et al.
+Plaintiffs,
+v.
+UNITED STATES DEPARTMENT OF
+HOMELAND SECURITY, et
+al.,
+Defendants.
+Civil Action No. 1:26-cv-13799
+NOTICE OF APPEAL
+Defendants, U.S. Department of Homeland Security , et al., hereby appeal to the United
+States Court of Appeals for the First Circuit from this Court’s September 14, 2026 Memorandum
+and Order, ECF No. 50, granting Plaintiffs’ Motion for a Preliminary Injunction. The Order is
+an appealable interlocutory decision of a district court under 28 U.S.C. § 1292(a)(1).
+Case 1:26-cv-13799-FDS Document 53 Filed 09/30/26 Page 1 of 2
+[PDF page 2]
+2
+Dated: September 30, 2026
+Respectfully submitted,
+BRETT A. SHUMATE
+Assistant Attorney General
+Civil Division
+WILLIAM C. SILVIS
+Assistant Director
+DANIEL SCHUTRUM-BOWARD
+Senior Litigation Counsel
+OLEKSIY ISAEV
+Trial Attorney
+/s/Michael A. Celone
+MICHAEL A. CELONE
+Senior Litigation Counsel
+U.S. Department of Justice, Civil Division
+General Litigation and Appeals Section
+Post Office Box 868 | Ben Franklin Station |
+Washington, D.C. 20044-0868
+Michael.A.Celone@usdoj.gov
+202-305-2040
+Counsel for Defendants
+CERTIFICATE OF SERVICE
+I hereby certify that this document filed through the ECF system will be sent electronically
+to the registered participants as identified on the Notice of Electronic Filing (NEF) and paper
+copies will be sent to those indicated as non-registered participants.
+/s/ Michael A. Celone
+MICHAEL A. CELONE
+Senior Litigation Counsel
+Case 1:26-cv-13799-FDS Document 53 Filed 09/30/26 Page 2 of 2

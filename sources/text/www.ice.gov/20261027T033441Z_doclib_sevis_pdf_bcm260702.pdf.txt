@@ -1,0 +1,50 @@
+source_url: https://www.ice.gov/doclib/sevis/pdf/bcm260702.pdf
+final_url: 
+raw_file: sources/raw/www.ice.gov/20261027T033441Z_doclib_sevis_pdf_bcm260702.pdf
+raw_sha256: a3c771469b24bb471914b7a0a94860a453b9e6aef9c8a172bf3ce25e0dae4c3b
+retrieved_at_utc: 2026-10-27T03:34:41Z
+page_last_updated: 
+requested_as_of: 
+actual_as_of: 
+extracted_by: scripts/extract_text.py
+---
+[PDF page 1]
+Broadcast Message: DHS Publishes Final Rule Establishing a Fixed Time Period of
+Admission and an Extension of Stay Procedure for Nonimmigrant Academic Students,
+Exchange Visitors and Representatives of Foreign Information Media
+To: All SEVIS users
+Date: July 17, 2026
+Number: 2607-02
+General Information
+On July 17, 2026, the U.S. Department of Homeland Security published a final rule in the
+Federal Register, “Establishing a Fixed Time Period of Admission and an Extension of Stay
+Procedure for Nonimmigrant Academic Students, Exchange Visitors, and Representatives of
+Foreign Information Media.” The rule amends the regulations that provide the framework for a
+fixed period of admission, extension of stay (EOS) and maintenance of status for F
+nonimmigrant students.
+The final rule will take effect 60 days after publication on Sept. 15, 2026. F students will
+continue to be admitted to the United States for duration of status until this date.
+Beginning on Sept. 15, 2026, F students will be admitted for a fixed period of time instead of
+duration of status. This fixed period of time is based on the length of a student’s program of
+study listed on their Form I-20, “Certificate of Eligibility for Nonimmigrant Student Status,” not
+to exceed four years, plus a 30-day period for arrival and an additional 30-day period for
+departure. Students who need additional time to complete their program of study, begin a new
+program of study, or to engage in post-completion optional practical training (OPT) or science,
+technology, engineering and mathematics (STEM) OPT must apply for an extension of stay with
+U.S. Citizenship and Immigration Services or depart the United States and obtain a new period
+of admission from U.S. Customs and Border Protection upon reentry.
+F students in the United States admitted with duration of status prior to Sept. 15, 2026, can
+remain in the United States until the Program End Date listed on their Form I-20 or the end of
+their post-completion OPT or STEM OPT extension, not to exceed Nov. 14, 2030 (four years,
+plus a 60-day departure period). Additional information about transitioning from duration of
+status to a fixed period of admission is available in the final rule.
+The final rule also introduces new requirements related to F change of education level, change of
+major, student transfer to a new school and the departure period following completion of a
+program of study. Stakeholders should review resources on Study in the States and the final rule
+to familiarize themselves with these changes.
+Disclaimer
+The Broadcast Message is not a substitute for applicable legal requirements, nor is it itself a rule
+or a final action by SEVP. It is not intended to, does not, and may not be relied upon to create
+[PDF page 2]
+any right or benefit, substantive or procedural, enforceable at law by any party in any
+administrative, civil, or criminal matter.

@@ -1,0 +1,17 @@
+# Approved by Sai 2026-10-26 (Session 3 follow-up 2). FR URLs taken from each FR API record.
+# FR 2025-19702 (EAD interim rule, 90 FR 48799)
+https://www.federalregister.gov/documents/full_text/xml/2025/10/30/2025-19702.xml
+https://www.govinfo.gov/content/pkg/FR-2025-10-30/pdf/2025-19702.pdf
+# FR 2026-17324 (proposed H-1B fee, 91 FR 54817)
+https://www.federalregister.gov/documents/full_text/xml/2026/08/25/2026-17324.xml
+https://www.govinfo.gov/content/pkg/FR-2026-08-25/pdf/2026-17324.pdf
+# FR 2026-06017 (DOL proposed wage rule, 91 FR 15454)
+https://www.federalregister.gov/documents/full_text/xml/2026/03/27/2026-06017.xml
+https://www.govinfo.gov/content/pkg/FR-2026-03-27/pdf/2026-06017.pdf
+# FR 2016-04828 (STEM OPT rule, 81 FR 13040)
+https://www.federalregister.gov/documents/full_text/xml/2016/03/11/2016-04828.xml
+https://www.govinfo.gov/content/pkg/FR-2016-03-11/pdf/2016-04828.pdf
+# SEVP announcement, Apr 28, 2025 (cap-gap extended by H-1B rule)
+https://studyinthestates.dhs.gov/2025/04/recent-h-1b-rule-extends-f-1-cap-gap-extension
+# Official CFR Title 8, Jan 1, 2025 edition, part 274a (extra official reference)
+https://www.govinfo.gov/content/pkg/CFR-2025-title8-vol1/xml/CFR-2025-title8-vol1-part274a.xml

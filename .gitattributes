@@ -1,0 +1,11 @@
+# Saved sources must stay byte-for-byte identical so their sha256 in
+# sources/manifest.csv can always be checked. No line-ending conversion.
+sources/raw/** -text
+# Extracted text is stored exactly as written by scripts/extract_text.py.
+sources/text/** -text
+# raw eval logs are never edited: store them byte for byte
+logs/** -text
+# Related-work evidence (saved web pages) is stored byte for byte, so its sha256 can be checked.
+paper/evidence/** -text
+# Paragraph tags: their sha256 is recorded in index/build_info.json, so store them byte for byte.
+sources/paragraph_tags.csv -text
