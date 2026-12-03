@@ -9,3 +9,10 @@ logs/** -text
 paper/evidence/** -text
 # Paragraph tags: their sha256 is recorded in index/build_info.json, so store them byte for byte.
 sources/paragraph_tags.csv -text
+# v1.1 saved sources: byte for byte, so their sha256 in v1.1/sources/manifest.csv can be checked
+v1.1/sources/raw/** -text
+# v1.1 screenshots and press copies
+v1.1/screenshots/** binary
+v1.1/press/** binary
+# v1.1 re-test log: its sha256 is in v1.1/sources/manifest.csv, so store it byte for byte
+v1.1/retest/retest_log.csv -text

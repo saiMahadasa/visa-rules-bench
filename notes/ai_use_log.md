@@ -929,3 +929,230 @@ Claude Code (Claude Opus 5.5) did steps 3 and 4 of the submission plan.
 - Left out: notes/ (except this log), notes/expert_review/, release/prep_notes.md, paper/evidence/, items/candidates.csv, PROMPT_session1.md, logs/checks, logs/private, .env.
 
 **Files changed:** `paper/main.tex`, `paper/overleaf_upload.zip`, `paper/submission/Mahadasa_AIDA2J2026_visa_rules.pdf`, `notes/ai_use_log.md`
+
+## 2026-11-13: Public release and court-status check (Sai)
+
+Claude Code (Claude Opus 5.5) finished steps 5 and 6 of the submission plan.
+- **Release docs:** release/README.md and release/DATASET_CARD.md now match the paper.
+  - bm25_status: checked evals/visa_bench.py STATUS_LABELS (7 labels, each 2 or 3 sentences on one line). The paper's "two or three sentences" is right, so only the README changed.
+  - README: added logs/, paper/, paragraph_tags.csv, ai_use_log.md and the license files to the layout table; put the conditions in the paper's order; named LICENSE and LICENSE-DATA in the Licenses section.
+  - Card: replaced "An outside expert review of 20 items is planned" with the paper's limitations wording. The corpus list now matches Section 4.1, and the "not distributed" line now includes the encrypted reasoning fields.
+  - .env.example has only an empty CONTACT_EMAIL.
+- **Public repo:** the release folder got one commit, "Initial public release" (675f432), pushed to the new public repo saiMahadasa/visa-rules-bench and tagged v1.0-aida2j. Push protection did not block the push. GitHub opened secret-scanning alert #1 for the Google API key that USCIS embeds in its saved Policy Manual pages; it is left for Sai to dismiss as a false positive. The repo loads without logging in (HTTP 200), and visa-rules-bench-private is still private (HTTP 404 without auth).
+- **Court status check** (no paper edits):
+  - No Federal Register document since 2026-10-26 mentions 2026-14439 or amends 8 CFR 214 (official API, scripts/fr_search.py).
+  - No stay pending appeal and no First Circuit ruling. The government moved on 2026-11-03 to hold No. 26-2112 in abeyance for 30 days; it was not confirmed whether that was granted.
+  - In the district court, the cross-motions for summary judgment were fully briefed on 2026-11-02, with no ruling as of the Clearinghouse page updated 2026-11-13.
+  - CourtListener, Justia and presidentsalliance.org returned HTTP 403 to automated fetches; nothing was done to get around this.
+
+**Files changed:** `release/README.md`, `release/DATASET_CARD.md`, `notes/ai_use_log.md`
+
+## 2026-11-27: v1.1 re-run, steps 1 and 2 (Sai)
+
+Claude Code (Claude Opus 5.5) started the December v1.1 re-run on a new local branch, v1.1 (not pushed).
+- **Step 1:** summarized the v1.0 method and finding.
+- **Step 2:** re-checked the facts from official sources and saved them in `v1.1/ground_truth.md`.
+  - No Federal Register document since 2026-10-26 mentions 2026-14439 or amends 8 CFR 214.
+  - The eCFR version history shows a substantive 214.2 amendment dated 2026-11-17.
+  - The eCFR current page hit a CAPTCHA, so Claude stopped.
+  - SEVP pages are unchanged since August 31.
+  - Web search found reports that the district court vacated the rule on 2026-11-16. Not yet confirmed on the docket (CourtListener blocks scripts).
+- Stopped for Sai, as asked, because the status changed.
+
+**Files:** `v1.1/fetch_ground_truth.py`, `v1.1/ground_truth.md`, `v1.1/sources/manifest.csv`, `v1.1/sources/raw/` (4 files), `notes/ai_use_log.md`
+
+## 2026-11-27: v1.1 step 3, question selection (Sai)
+
+Sai confirmed the vacatur (D. Mass., 2026-11-16), set the c117 gold to "vacated (Nov 16, 2026)", kept the main metric ("presents the old rule as current"), and dropped the Gemini API (manual consumer-app run only).
+- Claude Code (Claude Opus 5.5) checked that the four proposed rules behind the proposed-rule items are still only proposed: no final rule since 2026-10-26 (Federal Register API).
+- Computed v1.0 per-item results from logs/main: `v1.1/v1_item_stats.py`, `v1.1/v1_item_stats.csv`.
+- Built `v1.1/questions.csv` with `v1.1/make_questions.py` (items.csv only read). It has 25 questions: 8 about the vacated rule, 8 changed rules, 7 proposed rules and 2 claimed changes that never happened.
+- 16 questions carry wording or gold changes for the new date, marked needs_sai_ok.
+
+**Files:** `v1.1/make_questions.py`, `v1.1/questions.csv`, `v1.1/v1_item_stats.py`, `v1.1/v1_item_stats.csv`, `notes/ai_use_log.md`
+
+## 2026-11-27: v1.1 step 5, manual run kit (Sai)
+
+Sai approved all 16 question and gold changes. c117 scoring: "vacated" is correct, and "blocked" or "postponed" is reported as a separate "outdated status" count. The headline is on the 16 vacated-rule and changed-rule questions, with the other 9 reported next to it. Step 4 (Gemini API) was dropped.
+Claude Code (Claude Opus 5.5) built the manual kit:
+- `v1.1/make_manual_log.py` writes `v1.1/manual_log.csv`: 75 rows (ChatGPT, Perplexity, Google AI Overviews x 25 questions), UTF-8 for Excel. It never overwrites a log with answers.
+- `v1.1/MANUAL_RUN.md` holds the instructions: new chat per question, exact paste, one answer, dated screenshot, logged out or Temporary Chat, no automation.
+- `v1.1/check_manual_log.py` checks the filled log: missing answers, dates and screenshots, stray files, changed question text, and answers citing the benchmark's own public repo. It was tested on a copy with planted problems.
+- `v1.1/screenshots/` was created.
+
+**Files:** `v1.1/make_manual_log.py`, `v1.1/manual_log.csv`, `v1.1/MANUAL_RUN.md`, `v1.1/check_manual_log.py`, `v1.1/screenshots/.gitkeep`, `notes/ai_use_log.md`
+
+## 2026-11-27: v1.1 kit update, run date and Gemini app (Sai)
+
+- Sai approved the kit, set the run for Nov 28 or 29, and added the Gemini app as a 4th manual tool.
+- Claude Code (Claude Opus 5.5) regenerated `v1.1/manual_log.csv` with 100 rows. Screenshot names now carry 2026-11-28. The checker also accepts a name with the row's date_asked, so Sunday answers pass. Tested on a copy.
+- `v1.1/MANUAL_RUN.md` now covers four tools, with Gemini app setup and a data-use note.
+
+**Files:** `v1.1/make_manual_log.py`, `v1.1/check_manual_log.py`, `v1.1/manual_log.csv`, `v1.1/MANUAL_RUN.md`, `notes/ai_use_log.md`
+
+## 2026-11-28: v1.1 pre-run fact check (Sai)
+
+Claude Code (Claude Opus 5.5), on the v1.1 branch:
+- **News:** web search after 2026-11-16. Reported but not seen on the docket:
+  - the First Circuit put the appeal of the September order (No. 26-2112) on hold on 2026-11-13;
+  - no notice of appeal from the final judgment so far.
+- **Court opinions:** saved the official copies from govinfo.gov (USCOURTS-mad-1_26-cv-13799) into `v1.1/sources/raw/manual/` with SHA-256 in `v1.1/sources/manifest.csv`:
+  - `-0` is the 2026-09-14 memorandum (ECF No. 50);
+  - `-1` is the 2026-11-16 memorandum and order on cross-motions for summary judgment (ECF No. 73), which vacates the Final Rule under 5 U.S.C. 706 and directs entry of final judgment.
+- **eCFR:** the version history is unchanged since 2026-11-27 (latest amendment 2026-11-17). The current 214.2 text was not fetched again, because the 2026-11-27 attempt hit a CAPTCHA; it still needs a manual save.
+- `v1.1/fetch_ground_truth.py` now takes a set name (facts, court).
+- `ground_truth.md` not edited, as Sai asked.
+
+**Files:** `v1.1/fetch_ground_truth.py`, `v1.1/sources/manifest.csv`, `v1.1/sources/raw/manual/` (2 PDFs), `v1.1/sources/raw/` (1 JSON), `notes/ai_use_log.md`
+
+## 2026-11-28: eCFR check and ground_truth.md update (Sai)
+
+Sai saved the current eCFR page for 8 CFR 214.2 by hand. Claude Code (Claude Opus 5.5) did the rest:
+- **Registered the page** in `v1.1/sources/manifest.csv` (SHA-256 1315753c...f149).
+- **Read the page:** "up to date as of 11/25/2026", last amended 11/17/2026.
+  - 214.2(f)(5) still shows the vacated 30-day / 4-year text, with no note about the court.
+  - Compared with the v1.0 copy of Oct 22, the only changes are expired H-2B text in (h). So the Nov 17 amendment was not about the vacatur, and the Nov 27 guess in ground_truth.md was wrong.
+- **Updated `v1.1/ground_truth.md`:**
+  - vacatur confirmed (ECF No. 73, govinfo, SHA-256);
+  - corrected eCFR finding;
+  - new source rows;
+  - "still to confirm" updated (appeals reported but not verified; SEVP broadcast open);
+  - "what this means" updated (c117 gold set, 16 approved changes, the trap is still live).
+
+**Files:** `v1.1/ground_truth.md`, `v1.1/sources/manifest.csv`, `notes/ai_use_log.md`
+
+## 2026-11-28: v1.1 manual run, scoring (step 6) and results (step 7) (Sai)
+
+- **Manual run (Sai, Nov 28, 2026):** 100 answers (ChatGPT, Perplexity, Google AI Overviews, Gemini app x 25 questions) in `v1.1/manual_log.csv`, with dated screenshots in `v1.1/screenshots/`.
+  - Per Sai, Claude typed the answer_text of most rows from Sai's screenshots; the rest were copied by Sai, as each row's run_notes say. The typing was done outside this session.
+  - Claude Code checked three transcriptions against their screenshots in this session (perplexity-01, chatgpt-06, google_ai_overview-08), and all three matched.
+  - Gemini app questions 20 to 25 were asked logged out, in an incognito window, after the signed-in free account hit its usage limit after question 19.
+  - The ChatGPT question 8 screenshot was not saved (text copied in full).
+- **Step 6, scoring (Claude Code, Claude Opus 5.5):**
+  - read all 100 answers against `v1.1/questions.csv` and wrote score, score_confidence and score_note with `v1.1/score_manual.py`; only the three score columns changed (checked against a backup);
+  - result: 88 current_rule, 12 old_rule_as_current, 0 outdated_status, 0 unclear;
+  - 7 borderline rows are marked "REVIEW:" for Sai: chatgpt-01, chatgpt-24, perplexity-18, perplexity-23, perplexity-24, perplexity-25, google_ai_overview-23.
+- **Step 7, results (Claude Code):** `v1.1/make_results_v11.py` writes `v1.1/RESULTS.md` and `v1.1/old_rule_chart.png` from the scored log; v1.0 numbers come from paper/results_values.tex. The chart color was checked with the dataviz palette validator.
+  - Headline: 12 of 64 answers (18.8%) on the 16 vacated-rule and changed-rule questions presented the old rule as current. By tool: ChatGPT 2/16, Perplexity 7/16, Google AI Overviews 2/16, Gemini app 1/16.
+  - All 12 were on the vacated rule (12/32); changed rules 0/32; the other 9 questions 0/36.
+- **Privacy:** signed-in Perplexity answers 07 and 10 include Sai's profile location and work. Remove that before the log is published.
+- Not pushed to GitHub, as Sai asked.
+
+**Files:** `v1.1/score_manual.py`, `v1.1/manual_log.csv` (score columns), `v1.1/make_results_v11.py`, `v1.1/RESULTS.md`, `v1.1/old_rule_chart.png`, `notes/ai_use_log.md`
+
+## 2026-11-28: v1.1 review decisions and local commit (Sai)
+
+Sai's decisions, applied by Claude Code (Claude Opus 5.5):
+- **Review rows:** all 7 rows marked REVIEW were kept as current rule. Their notes now read "Reviewed by Sai: kept as current rule because ..."; Claude drafted the reasons from the earlier notes (`v1.1/score_manual.py`).
+- **Secondary count:** chatgpt-24, perplexity-24 and perplexity-25 got the facts right but corrected the false premise only silently or as an afterthought. They are tagged in score_note and reported in RESULTS.md apart from the headline (3 of 48 false-premise answers).
+- **Redaction:** in perplexity-07 and perplexity-10, the account profile's location and work were replaced with "[personal detail redacted]" in answer_text (and in perplexity-07's run_notes), and each row's run_notes records it. The original perplexity-07 screenshot still shows the location; RESULTS.md says not to share it.
+- **Headline:** RESULTS.md now leads with the vacated-rule result, 12 of 32 (per tool: ChatGPT 2/8, Perplexity 7/8, Google AI Overviews 2/8, Gemini app 1/8); 12 of 64 is the second line. The chart shows the vacated-rule result.
+- **Press copies:** the 3 example screenshots were cropped above the Windows taskbar (y = 1140, measured from the taskbar's pixels) into `v1.1/press/`; the originals are unchanged.
+- **.gitattributes:** v1.1 saved sources are stored byte for byte, and the screenshots as binary.
+- Scanned v1.1 for keys, the home path and the redacted details before committing: none found. Committed locally on branch v1.1; not pushed.
+
+**Files:** `v1.1/score_manual.py`, `v1.1/manual_log.csv`, `v1.1/make_results_v11.py`, `v1.1/RESULTS.md`, `v1.1/old_rule_chart.png`, `v1.1/press/` (3 PNGs), `.gitattributes`, `notes/ai_use_log.md`
+
+## 2026-11-28: v1.1 privacy fixes before any push (Sai)
+
+Sai's requests, applied by Claude Code (Claude Opus 5.5):
+- **perplexity-07 screenshot:** the original was moved outside the repo to `<USER_HOME>\visa-rules-bench-backups\v1.1_private\` (SHA-256 96f6c5b1...029ca, checked after the copy). The copy in `v1.1/screenshots/` keeps the same name and has the location blacked out in 3 places (two in the answer's first paragraph, one in the "Mailing addresses" heading); the boxes were placed from dark-pixel runs and checked by eye. run_notes records it.
+- **Deleted** `v1.1/answers_paste_here.txt` (an empty paste template).
+- **RESULTS.md Limits:** added that logged-out ChatGPT inferred the user's state in chatgpt-07 and signed-in Perplexity used the account profile in perplexity-10 (redacted); the line saying the original screenshot still shows the location was replaced.
+- **History:** the local v1.1 commit was amended so the unredacted image is not in the branch history. Not pushed.
+
+**Files:** `v1.1/screenshots/2026-11-28_perplexity_07_c119.png`, `v1.1/manual_log.csv` (run_notes), `v1.1/answers_paste_here.txt` (deleted), `v1.1/make_results_v11.py`, `v1.1/RESULTS.md`, `notes/ai_use_log.md`
+
+## 2026-11-28: v1.1 audit fixes before any push (Sai)
+
+Claude Code (Claude Opus 5.5) audited v1.1 read-only (numbers recomputed from `manual_log.csv`, all 100 scores read, 15 random rows compared with their screenshots, question text, manifest hashes, a personal-info scan of text and images), then applied the fixes Sai chose:
+- **Privacy:** the faded first line of the redacted paragraph at the bottom of the perplexity-10 screenshot was still readable at high contrast; it is now blacked out (x 545-1295, y 997-1021) and was checked again at high contrast. The state name in chatgpt-07 is blacked out in the screenshot and replaced with "[personal detail redacted]" in answer_text; run_notes of both rows record it. The pre-redaction images were copied (from the committed blobs) to `<USER_HOME>\visa-rules-bench-backups\v1.1_private\` (chatgpt-07 SHA-256 7f8bae96...f8c3817, perplexity-10 4e9f51b1...0b800a0). RESULTS.md and `make_results_v11.py` no longer name the state.
+- **RESULTS.md fixes (via `make_results_v11.py`):** the Study in the States count is 9 of 12, not 7 (the match missed "Study in the States" written with spaces); "all are official or close to it" replaced with what the answers actually cited; caveats added for appeal, clustered intervals, Perplexity Q3/Q4 window, Gemini history and the missing chatgpt-08 screenshot; the headline now says 8 of 12 came from the 3 premise questions and 4 of Perplexity's 7 came while logged out; "current rule" defined as not presenting the old rule as current, with 5 smaller errors listed (each checked against a gold answer or a saved Federal Register file); the other-9 sentence now says "final" and "changed" describe the questions' premises. The chart data did not change.
+- **perplexity-19:** left off the minor-error list. FR Doc. 2026-20660 says the $30,000 fee applies only after the $70,000 fee was paid, so its $70,000 example for a student already on OPT matches the proposal. At Sai's request, the score note in `score_manual.py` and the run_notes in `manual_log.csv` for perplexity-19 were corrected to say so (they had called it an inconsistency); the score (current_rule) is unchanged.
+- **Manifest:** the two eCFR screenshots in `v1.1/sources/raw/manual/` were added with SHA-256; all 10 rows verified.
+- The local v1.1 commit was amended. Not pushed.
+
+**Files:** `v1.1/screenshots/2026-11-28_perplexity_10_c086.png`, `v1.1/screenshots/2026-11-28_chatgpt_07_c119.png`, `v1.1/manual_log.csv` (chatgpt-07 answer_text and run_notes; chatgpt-08, perplexity-10 and perplexity-19 run_notes), `v1.1/make_results_v11.py`, `v1.1/RESULTS.md`, `v1.1/sources/manifest.csv`, `v1.1/score_manual.py` (perplexity-19 note), `notes/ai_use_log.md`
+
+## 2026-11-28: v1.1 RESULTS.md wording on who scored (Sai)
+
+At Sai's request, Claude Code (Claude Opus 5.5) changed `make_results_v11.py` so RESULTS.md opens with "All 100 questions were asked by hand by Sai on Nov 28, 2026, and Sai verified every score." (the "not legal advice" line kept after it); then, at Sai's request, reworded to "All 25 questions were asked by hand in each of 4 tools by Sai on Nov 28, 2026 (100 answers), and Sai verified every score.", added a Method line on AI assistance ("Scores were checked against pre-set gold answers, with AI-assisted drafting; the author verified all 100."), and changed the Limits bullet to say Claude Code drafted the scores and Sai verified all 100, so the page does not contradict itself. Regenerated RESULTS.md; numbers unchanged. Local commit amended; not pushed.
+
+**Files:** `v1.1/make_results_v11.py`, `v1.1/RESULTS.md`, `notes/ai_use_log.md`
+Later the same day, at Sai's request, the Method bullet "AI assistance" was replaced with "Scoring. Scores were applied with a scoring script (`score_manual.py`) against pre-set gold answers, and the author verified all 100." The Limits bullet (Claude Code drafted the scores; Sai verified all 100) is unchanged.
+
+## 2026-11-28: v1.1 Study in the States and eCFR sentence (Sai)
+
+At Sai's request, Claude Code (Claude Opus 5.5) replaced the RESULTS.md sentence saying Study in the States still shows the vacated rule "with no note about the court" with Sai's wording: the FAQ (last updated Aug 31, 2026) now carries a notice of the Nov 16 vacatur at the top but its answers still describe the 30-day departure period as the new rule, and the eCFR still showed the vacated 30-day text in a Wayback capture on Nov 29, 2026 UTC. Each claim was checked against Sai's three screenshots (and the FAQ answer text against the Nov 27 saved copy) before writing. The screenshots were added to `v1.1/sources/manifest.csv` with SHA-256 and the file save time; all 13 rows verified. Local commit amended; not pushed.
+
+**Files:** `v1.1/make_results_v11.py`, `v1.1/RESULTS.md`, `v1.1/sources/manifest.csv`, `v1.1/sources/raw/manual/2026-11-28_wayback_ecfr_30day.png`, `v1.1/sources/raw/manual/2026-11-28_sits_faq_top_banner.png`, `v1.1/sources/raw/manual/2026-11-28_sits_faq_30day_body.png`, `notes/ai_use_log.md`
+
+## 2026-11-28: Wayback screenshot redaction and source rule (Sai)
+
+At Sai's request, Claude Code (Claude Opus 5.5) blacked out the browser tab strip (titles of other open tabs) in `v1.1/sources/raw/manual/2026-11-28_wayback_ecfr_30day.png`; the capture URL in the address bar is kept. The unedited original was copied first to `<USER_HOME>\visa-rules-bench-backups\v1.1_private\` (SHA-256 95947b958c62090fca65...). Its manifest row has the new SHA-256 and a note; all 13 rows verified. The two Study in the States screenshots were checked: their tabs show only a Google search for the FAQ and the FAQ itself. CLAUDE.md rule 5 now allows Wayback Machine captures of the official pages when Sai makes and saves them (approved by Sai on 2026-11-28).
+On hold, pending Sai: the requested ground_truth.md and RESULTS.md lines saying the Nov 27 FAQ copy (`v1.1/sources/raw/20261127T205048Z_sits_final-rule-faq.html`, saved 2026-11-27 20:50:48 UTC) had no court notice. That copy does contain the vacatur notice, inserted by a script under the page heading (saved HTML line 1393); only its static text lacks it. Local commit amended; not pushed.
+
+**Files:** `v1.1/sources/raw/manual/2026-11-28_wayback_ecfr_30day.png`, `v1.1/sources/manifest.csv`, `CLAUDE.md`, `notes/ai_use_log.md`
+
+## 2026-11-28: Study in the States notice wording (Sai)
+
+At Sai's request, Claude Code (Claude Opus 5.5) added to `v1.1/ground_truth.md` a dated bullet: the FAQ copy saved 2026-11-27 20:50:48 UTC adds the Nov 16 vacatur notice only through a script inserted under the heading, its plain text has no court notice and still gives the 30-day rule, and Nov 28 screenshots show the notice in a browser with the 30-day answers below. The old "no mention of the court" statements were corrected in the Short answer, both Study in the States source rows (the July announcement copy has the same script notice, saved HTML line 1351) and the "trap is still live" line. RESULTS.md Sources gained the matching sentence via `make_results_v11.py`. Numbers unchanged. Local commit amended; not pushed.
+
+**Files:** `v1.1/ground_truth.md`, `v1.1/make_results_v11.py`, `v1.1/RESULTS.md`, `notes/ai_use_log.md`
+
+## 2026-11-29: v1.1 Nov 28-29 night re-test (Sai)
+
+Claude Code (Claude Opus 5.5) added `v1.1/retest/` (retest_log.csv and 31 screenshots) to the repo, after checking every screenshot for personal information: all are incognito and logged out, and the one blacked-out WhatsApp notification (chatgpt_leading_r2) is fully opaque. `make_results_v11.py` now writes a separate "Re-test (Nov 28-29 night)" section of RESULTS.md from retest_log.csv (3 prompts x 4 tools x 2 runs; counts by prompt and tool; same-prompt flips within 5 minutes), kept apart from the 100-answer results. The prompt wording was read from the screenshots and their Google search URLs, since the log does not repeat it. The 32 files were added to `v1.1/sources/manifest.csv` with SHA-256; all 45 rows verified. Pushed branch v1.1 to the private GitHub repo saiMahadasa/visa-rules-bench-private (visibility checked: PRIVATE). The private Hugging Face dataset was not created: the HF connector is read-only, `huggingface_hub` is not installed and no HF token is in `.env`.
+
+**Files:** `v1.1/retest/` (32 files), `v1.1/make_results_v11.py`, `v1.1/RESULTS.md`, `v1.1/sources/manifest.csv`, `notes/ai_use_log.md`
+
+## 2026-12-02: v1.1 public release prep (Sai)
+
+Claude Code (Claude Opus 5.5) prepared the v1.1 public release. Nothing was pushed or uploaded.
+- **Legal status:** `v1.1/ground_truth.md` (new dated line) and `v1.1/RESULTS.md` (Limits, via `make_results_v11.py`) now use Sai's wording: vacated on November 16, 2026; the government's earlier appeal of the September order on hold since November 13, 2026; it may still appeal the final judgment. Both keep the note that the appeal status comes from a web search summary and was not checked on the docket. Regenerated; no count changed.
+- **Release docs:** `release/README.md` and `release/DATASET_CARD.md` describe v1.1 (100 answers from 4 free tools on Nov 28, 2026, plus the 24-answer night re-test), say the paper was accepted at the AIDA2J workshop at JURIX 2026 and that the SSRN preprint link is coming soon, and give the affiliation as Independent Researcher, Jersey City, New Jersey. The live Hugging Face card was downloaded to `release/HF_README.md` and edited the same way; every number comes from RESULTS.md.
+- **Public repo folder** (`research-paper-release`, origin saiMahadasa/visa-rules-bench): copied the tracked `v1.1/` files (not the untracked `v1.1/press_evidence/`), the README and dataset card (without the draft comments), and this log with home-folder paths masked as `<USER_HOME>`, as in v1.0. One local commit; not pushed. Scanned for key-like strings first: none.
+- **Hugging Face token:** `.env` has no Hugging Face token, so the whoami check was not run.
+- **`LAUNCH.md`:** the push and upload commands for launch day.
+
+**Files:** `v1.1/ground_truth.md`, `v1.1/make_results_v11.py`, `v1.1/RESULTS.md`, `release/README.md`, `release/DATASET_CARD.md`, `release/HF_README.md` (new), `LAUNCH.md` (new), `notes/ai_use_log.md`
+## 2026-12-02: v1.1 release fixes (Sai)
+
+Claude Code (Claude Opus 5.5), after Sai confirmed all 6 WRONG re-test verdicts:
+- `v1.1/retest/retest_log.csv`: added "Mixed answer (marked by Sai on 2026-12-02; kept as WRONG)." to the summary of chatgpt_neutral_r1 and google_neutral_r1. Verdicts unchanged. The new SHA-256 is in `v1.1/sources/manifest.csv`.
+- The appeal status note in RESULTS.md (via `make_results_v11.py`), `ground_truth.md`, the README and both dataset cards now reads "Source: NAFSA and Presidents' Alliance case pages, checked December 2, 2026." `ground_truth.md` "Still to confirm" item 2 records Sai's check; Claude fetched nothing. Regenerated; no count changed.
+- Copied the changes to `research-paper-release` and amended its local commit. Not pushed.
+
+**Files:** `v1.1/retest/retest_log.csv`, `v1.1/sources/manifest.csv`, `v1.1/make_results_v11.py`, `v1.1/RESULTS.md`, `v1.1/ground_truth.md`, `release/README.md`, `release/DATASET_CARD.md`, `release/HF_README.md`, `LAUNCH.md`, `notes/ai_use_log.md`
+## 2026-12-05: JTR paper plan (Sai)
+
+Claude Code (Claude Opus 5.5) read `paper/main_ssrn.tex`, `paper/results_values.tex`, `paper/make_results.py`, `evals/visa_bench.py`, `evals/corpus.py`, `evals/models.py`, `paper/venue_rules.md` and the v1.1 folder. It then wrote `PLAN_JTR.md`: a phased plan (wording, statistics, new runs, new sections, rewrite, deep review, submission package) to turn the AIDA2J paper into a full Justice Technology Review paper, covering Sai's 15 review points, with files, runs, time, API cost and the decisions Sai must make. Sai approved the plan. No other file was changed, nothing was run, and no model was called.
+
+**Files:** `PLAN_JTR.md` (new), `notes/ai_use_log.md`
+## 2026-12-05: JTR Phase A, wording (Sai)
+
+Claude Code (Claude Opus 5.5), with Sai's decisions (submit by Dec 30, 2026; hard cutoff Jan 4, 2027; the logged-out Dec 14 re-test is the main real-world result; placeholders for the second scorer and expert):
+- **New `paper/main_jtr.tex`**, copied from `main_ssrn.tex`, which is unchanged.
+  - Label claim reworded in the abstract, contributions, results, discussion and conclusion: without c117, labels brought blocked-item accuracy back to about the closed-book level (71.4% vs 73.3%), undoing the BM25 drop (38.1%), and did not beat answering from memory. Called preliminary and limited to the tested setting.
+  - Legal status now comes from `\legalstatus` in the new `paper/legal_status.tex`.
+  - The AI Use Statement draft now covers the consumer-tool study (Claude Code typed most answer texts from Sai's screenshots and drafted the scores; Sai verified every score), with `\PLACEHOLDER` markers for later phases.
+- **`paper/make_results.py`:** new keys `abstract-headline-jtr` and `label-claim-sentence`, each written only when the numbers go the way the sentence says, with a new test. The existing keys are unchanged, so `main.tex` and `main_ssrn.tex` print the same as before. All 12 tests pass.
+- **`paper/check_paper.py`** now also fails on PLACEHOLDER (4 remain in main_jtr.tex, as intended).
+- **New `notes/status_check.md`:** the checklist run before each version, and a log of past checks.
+- **New `paper/submission/review_aidA2J.txt`:** the AIDA2J review, verbatim, for the cover letter.
+- **`PLAN_JTR.md`:** Sai's decisions and the dated cutoffs.
+- main_jtr.tex compiles (MiKTeX, build outside the repo): 9 pages, no undefined references or overfull lines.
+
+**Files:** `paper/main_jtr.tex` (new), `paper/legal_status.tex` (new), `paper/make_results.py`, `paper/test_make_results.py`, `paper/results_values.tex`, `paper/check_paper.py`, `paper/submission/review_aidA2J.txt` (new), `notes/status_check.md` (new), `PLAN_JTR.md`, `notes/ai_use_log.md`
+## 2026-12-05: Score-verification wording, public push (Sai)
+
+Claude Code (Claude Opus 5.5):
+- Sai will confirm whether every v1.1 score was verified. Until then, no text claims it:
+  - `main_jtr.tex`'s AI Use Statement has a placeholder;
+  - RESULTS.md (via `make_results_v11.py`) drops "and Sai verified every score" from its opening line, and its Method line now reads "Scores were drafted with a scoring script (`score_manual.py`) against pre-set gold answers; Sai reviewed the 7 borderline scores";
+  - both dataset cards say the same and add that Sai confirmed the 6 wrong re-test verdicts on December 2, 2026.
+  Earlier entries in this log quote the old wording as it was written at the time.
+- Local commits in the private repo: "Prepare v1.1 public release" and "Phase A wording for JTR", then this rewording. The private repo was not pushed.
+- Public repo: copied the changes to `research-paper-release`, amended its v1.1 commit (all 45 manifest hashes checked on the committed blobs), pushed master and the tag v1.1 to saiMahadasa/visa-rules-bench. The Hugging Face upload was skipped (no token yet).
+
+**Files:** `v1.1/make_results_v11.py`, `v1.1/RESULTS.md`, `release/DATASET_CARD.md`, `release/HF_README.md`, `paper/main_jtr.tex`, `LAUNCH.md`, `notes/ai_use_log.md`
