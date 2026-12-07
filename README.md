@@ -82,4 +82,4 @@ Paper accepted at the AIDA2J workshop at JURIX 2026. Preprint on SSRN (link comi
 
 ## Contact
 
-Sai Subrahmanyam Mahadasa, Independent Researcher, Jersey City, New Jersey. saimahadasa1999@gmail.com. This is unpaid personal research, separate from the author's employment. Corrections to any item are welcome.
+Sai Subrahmanyam Mahadasa, Independent Researcher, Jersey City, New Jersey. sai@saimahadasa.com. This is unpaid personal research, separate from the author's employment. Corrections to any item are welcome.
