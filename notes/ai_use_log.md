@@ -2014,3 +2014,4 @@ Claude Code (Claude Opus 5.5):
 - **Release:** public repo synced from this repo (data, scores, harm sheet, paper, README, DATASET_CARD) with `CHANGELOG.md` ("Nov 28: chatgpt-08 scored unclear (no screenshot)"), released as v1.2.2-jtr.
 
 **Files:** `v1.1/text_fixes_nov28.csv`, `v1.1/make_results_v11.py`, `v1.1/RESULTS.md`, `paper/results_values_v11.tex`, `paper/main_jtr.tex`, `release/CHANGELOG.md`, `release/README.md`, `notes/ai_use_log.md`
+- **chatgpt-08 (Sai):** in the paper only as one clause in the consumer-tool Limits ("one ChatGPT answer had none and is counted as unclear"); removed from README, DATASET_CARD, HF card and RESULTS.md (make_results_v11.py), so the changelog line is the repo's only note of it.
