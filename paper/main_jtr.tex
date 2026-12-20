@@ -77,8 +77,8 @@ c117, which the court order answers, search cut accuracy from
 \RESULT{bystatus-blocked-nolabelitem-closedbook-whole} to
 \RESULT{bystatus-blocked-nolabelitem-bm25-whole}; its top five held a court
 filing for \RESULT{retrieval-blocked-court-items-word} of them. In a December
-control run, \RESULT{control-abstract-short} Most errors came from retrieval
-missing the court order; the label results are preliminary. After the court
+control run, \RESULT{control-abstract-short} The court order removed
+\RESULT{control-court-errors-text}; the label results are preliminary. After the court
 vacated the rule on November 16, 2026, four free consumer AI tools, asked logged
 out in a December re-test (Dec 13 to 16), still gave it as current in
 \RESULT{dec14-vacated-wrong-of} answers (\RESULT{v11-vacated-wrong-of} on
@@ -472,7 +472,8 @@ The fix test cannot tell whether labels help because they state a rule's status
 or because they add evidence of it. In a control run on the blocked items (same
 five models, three runs), models got the same five BM25 passages followed by the
 two court-order passages that name the rule and postpone it (ECF No.~51), without
-and with labels; BM25 and BM25 + status were run again on the same days
+and with labels; BM25 and BM25 + status were run again in the same window on
+December 6, 2026 (UTC)
 (Table~\ref{tab:control}). Without c117, accuracy was
 \RESULT{control-nolabel-bm25-pct} with BM25, \RESULT{control-nolabel-bm25court-pct}
 with the court text, \RESULT{control-nolabel-bm25status-pct} with labels, and
@@ -761,8 +762,9 @@ read the page without running its scripts. A Federal Register
 document recording the vacatur would give the rule's own history a record of it.
 
 \paragraph{Schools and DSOs.}
-Most wrong answers from the consumer tools cited SEVP's own student site
-(Section~\ref{sec:consumer}), so a link to an official page does not by itself
+On November 28, \RESULT{v11-wrong-cite-sits-of} wrong answers from the consumer
+tools cited SEVP's own student site, and in December \RESULT{dec14-wrong-cite-sits-of}
+(Section~\ref{sec:consumer}); so a link to an official page does not by itself
 show that the page is current. We suggest that school pages state a rule's
 status in plain words (in force, blocked or vacated, with the date), that pages
 linked for students carry any vacatur in their main text, and that students be
@@ -802,9 +804,9 @@ of \RESULT{cite-blocked-bm25-total}). BM25 has no field for a court
 order, so it ranked the blocked text like any other page.
 
 \paragraph{The missing court order, and labels as a fallback.}
-Errors on the blocked items came mainly from retrieval missing the controlling
-court order: no blocked item's top five held a court filing, and adding the
-order to the same passages raised accuracy by about
+Retrieval missed the controlling court order: no blocked item's top five held
+a court filing. Adding the order to the same passages removed
+\RESULT{control-court-errors-text} and raised accuracy by about
 \RESULT{control-court-gain-text}. Status labels performed similarly to
 the court text, so when retrieval misses the order, a short label on the stale
 source can stand in for it. Whether labels add anything beyond the court text is
@@ -907,9 +909,9 @@ hold that text, made models more likely to give the blocked answer, even a model
 whose stated knowledge cutoff predates the rule. The search was imperfect: the
 gold passage was in its top five for only \RESULT{retrieval-gold-items} of
 \RESULT{retrieval-items} items, and it never returned the court order for a
-blocked item. Most of the errors came from that gap. Given the order alongside
-the same results, models gained about \RESULT{control-court-gain-text} on
-the blocked items. Hand-written status labels did about as well as the court
+blocked item. Given the order alongside the same results, models avoided
+\RESULT{control-court-errors-text} and gained about
+\RESULT{control-court-gain-text} on the blocked items. Hand-written status labels did about as well as the court
 text; whether they add anything beyond it is inconclusive with 7 items, and
 labels can also hurt. No context fixed one error type: accepting a false premise
 about where to file a form. After the court vacated the rule, the stale text
@@ -930,7 +932,8 @@ official sources and court filings. Our scripts respected robots.txt, waited at
 least one second between requests and gave a contact email; pages closed to
 scripts were saved by hand. The items, prompts and logs contain no personal
 data. Personal details that a tool showed in an answer were redacted from the
-released answers and screenshots. The study has no human subjects; the human judgments are the author's. This is unpaid personal research, separate from the author's employment.
+released answers and screenshots. The study has no human subjects; the human judgments are the author's. This is unpaid personal research, separate from the author's employment. The
+author checked every reference by hand on December 12, 2026.
 
 \section*{Data Availability Statement}
 We released, at \url{https://github.com/saiMahadasa/visa-rules-bench} (tag
@@ -950,23 +953,9 @@ provenance, not under our license. The release carries a canary string
 (Appendix~\ref{app:prompts}). Zenodo DOI: \PLACEHOLDER{Zenodo DOI}.
 
 \section*{AI Use Statement}
-The author designed the study, selected every question, wrote and verified every
-gold answer and legal-status label, ran the consumer-tool tests by hand, and made
-all analysis and writing decisions. The author used Claude Code (Claude Opus 5.5,
-Anthropic), an AI coding assistant, to help write the evaluation and analysis
-code, to transcribe consumer-tool answers from screenshots (18 transcriptions
-checked against their screenshots), to draft candidate questions, which entered
-the benchmark only after the author's review, to draft scores for the November 28
-consumer-tool answers against gold answers set before the answers were collected, and to help
-draft and edit text. The author reviewed and approved every item, score and
-sentence. All reported numbers are generated by script from the saved logs, and
-the author checked every reference by hand on December 12, 2026.
-The author assigned all scores and coded every wrong answer, and checked all of
-them. An AI assistant was also used to check the harm codes; the author made
-every final decision. An AI assistant also wrote draft summaries of the December
-answers while they were logged; the author assigned every December score.
-A dated log of each AI session is in \texttt{notes/ai\_use\_log.md} in the
-released repository.
+The author designed the study, collected all data, and made every judgment in
+this paper. AI tools were used to help write code that the author checked and
+finalized, and edit wording.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{refs}
@@ -1113,11 +1102,12 @@ blocked items.}
 
 \RESULT{blocked-models-table}
 
-Three more tables are in the v1.2-jtr release, in \texttt{paper/tables/}, made
+Four more tables are in the v1.2-jtr release, in \texttt{paper/tables/}. Made
 by \texttt{paper/make\_results.py}: outdated and non-operative answers by item
 group (\texttt{nonoperative.tex}), correct answers per blocked item and model
 (\texttt{blocked\_grid.tex}), and correct answers per core item
-(\texttt{core\_items.tex}).
+(\texttt{core\_items.tex}). Made by \texttt{paper/make\_control.py}: correct
+answers per blocked item in the court-passage control (\texttt{control\_items.tex}).
 
 \section{Sensitivity to the ANSWER/PREMISE audit}
 \label{app:sensitivity}

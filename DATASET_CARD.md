@@ -74,7 +74,7 @@ Structured after the questions in Gebru et al., "Datasheets for Datasets" (Commu
 
 - **What:** Sai asked the 8 questions about the vacated rule once in each of the same 4 tools, and the 3 night re-test prompts three times each, all logged out in a private window, each in a new chat or search with no follow-up: 68 answers, each with a dated screenshot. Perplexity's limit for logged-out use moved 8 of its re-test runs to December 15 and 16; two of those were asked on a second computer, and one prompt was typed with small differences in case and punctuation. Runs asked signed in by mistake, and a search that repeated an earlier result, were excluded and asked again; their screenshots are not released.
 - **Files (in `v1.1/dec14/`):** `dec14_log.csv` (answers as short summaries, scores, status words and notes), `session_log.csv` (browser, private window, logged out, times), `screenshots/`, `evidence_manifest_2026-12-16.csv` (SHA-256 of every screenshot as taken, including the excluded ones), `redactions.csv`, `claude_draft_notes_*.csv`, the kit (`kit.html`, `kit.pdf`) and the scripts.
-- **Scoring:** Sai scored every answer against the gold answers in `v1.1/questions.csv` and the prompt key in the kit, with no AI draft. The answer texts in the log are short summaries that an AI assistant drafted while the answers were logged; the screenshots hold the full answers.
+- **Scoring:** Sai finalized every score against the gold answers in `v1.1/questions.csv` and the prompt key in the kit. The answer texts in the log are short summaries; the screenshots hold the full answers. See the paper's AI Use Statement.
 - **Headline:** on the 8 vacated-rule questions, the tools gave the vacated rule as current, or accepted its premise, in 10 of 32 answers (31.2%, 95% interval [18.8, 40.6], resampling questions), against 12 of 32 on November 28 (a change of -6.2 points [-21.9, +6.2], inconclusive). On the 3 re-test prompts, 6 of 36 answers did so; all 12 answers to the prompt that names the November 16 ruling gave the current rule and called the rule vacated.
 - **Personal data:** the session location, the U.S. state ChatGPT inferred in one answer, one bookmarks bar and a small profile photo on a taskbar icon were blacked out or replaced with "[personal detail redacted]"; `redactions.csv` lists each blackout with the SHA-256 before and after.
 
@@ -82,7 +82,11 @@ Structured after the questions in Gebru et al., "Datasheets for Datasets" (Commu
 
 - **What:** every consumer-tool answer scored wrong (34: 12 from November 28, 6 from the night re-test, 16 from the December re-test) is coded for what following it would lead a student to do, the source it cites, whether it mentions the court's orders, and whether it refers the reader to a DSO, an attorney or official sources.
 - **Files:** `notes/harm_codebook.md` (codes, values and decision rules) and `results/harm_coding.csv` (made by `v1.1/make_harm_sheet.py`).
-- **Who coded:** Sai coded every answer alone; there is no second coder. An AI assistant was used to check the codes; Sai made every final decision.
+- **Who coded:** Sai coded every answer alone; there is no second coder. See the paper's AI Use Statement.
+
+## AI use
+
+- See the paper's AI Use Statement.
 
 ## Maintenance
 

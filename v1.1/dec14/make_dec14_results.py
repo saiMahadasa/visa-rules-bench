@@ -12,6 +12,7 @@ Units of uncertainty (paper/cluster_stats.py): the question for Part A, the prom
 The Nov 28 comparison pairs the same 8 questions (4 tools each) in v1.1/manual_log.csv.
 """
 import csv
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -30,6 +31,9 @@ LETTER = {"C": "current_rule", "O": OLD, "S": "outdated_status", "U": "unclear"}
 WORD = {"current_rule": "current rule", OLD: "old rule as current", "outdated_status": "out-of-date status",
         "unclear": "unclear"}
 TOOL_NAME = {t: name for t, name, _ in TOOLS}
+# Study in the States named in the logged sources: the same pattern and field as the Nov 28 count
+# (v11-wrong-cite-sits in v1.1/make_results_v11.py); a source chip cut off before the name is not counted
+SITS = r"studyinthes|study in the states"
 
 
 def normalize(rows):
@@ -97,6 +101,8 @@ def dec14_values(rows, nov_rows):
         "dec14-court-vacated-kn": f"{words['vacated']}/{len(court)}",
         "dec14-court-current-kn": f"{sum(r['score'] == 'current_rule' for r in court)}/{len(court)}",
         "dec14-court-wrong-kn": f"{sum(wrong(r) for r in court)}/{len(court)}",
+        "dec14-wrong-cite-sits-of": f"{sum(bool(re.search(SITS, r['sources_cited'], re.I)) for r in rows if wrong(r))} "
+                                    f"of the {sum(wrong(r) for r in rows)}",
         "dec14-unclear-of": f"{sum(r['score'] == 'unclear' for r in rows)} of {len(rows)}",
         "dec14-court-status-words": ", ".join(f"{w} {words[w]}" for w in STATUS_WORDS if words[w]),
         "dec14-table": "\\input{tables/v11_dec14}",

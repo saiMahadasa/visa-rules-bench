@@ -17,7 +17,7 @@ def filled(score_of):
     rows = []
     for r in log_rows():
         r = {k: str(v) for k, v in r.items()}
-        r.update(answer_text="x", logged_in="no", score=score_of(r),
+        r.update(answer_text="x", sources_cited="", logged_in="no", score=score_of(r),
                  status_word="vacated" if r["group"] == "re-test court" else "")
         rows.append(r)
     return rows
@@ -60,6 +60,18 @@ class Dec14Test(unittest.TestCase):
         self.assertEqual(v["dec14-court-status-words"], "vacated 12")
         self.assertTrue(v["dec14-vs-nov28"].startswith("+12.5 points"))
         self.assertIn("\\label{tab:v11dec14}", table)
+
+    def test_sits_count(self):
+        # Study in the States counted in the wrong answers' logged sources only, as for Nov 28; a chip cut off
+        # before the name ("Study in the...") is not counted
+        rows = filled(lambda r: m.OLD if r["v1_id"] == "c118" else "current_rule")
+        wrong = [r for r in rows if r["v1_id"] == "c118"]
+        wrong[0]["sources_cited"] = "studyinthestates.dhs +2; purdue"
+        wrong[1]["sources_cited"] = "Study in the States (.gov) +1"
+        wrong[2]["sources_cited"] = "Govinfo +1; Study in the... +1"
+        rows[-1]["sources_cited"] = "studyinthestates.dhs"  # a correct answer: not counted
+        v, _ = m.dec14_values(rows, nov28(lambda r: "current_rule"))
+        self.assertEqual(v["dec14-wrong-cite-sits-of"], "2 of the 4")
 
     def test_letters_and_words(self):
         # the log is scored with letters; the table shows words, not letters
