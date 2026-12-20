@@ -1,0 +1,30 @@
+# Federal Register API searches for the legal status check (notes/status_check.md, step 1)
+# run 2026-12-19T18:45:09Z by scripts/fr_search.py (Claude Code, at Sai's request); output unedited
+
+$ python scripts/fr_search.py --term "2026-14439" --from 2026-10-27
+GET https://www.federalregister.gov/api/v1/documents.json?per_page=20&conditions%5Bterm%5D=2026-14439&conditions%5Bpublication_date%5D%5Bgte%5D=2026-10-27
+
+HTTP 200
+count reported by API: 0   shown: 0
+
+
+$ python scripts/fr_search.py --cfr 8:214 --from 2026-10-27
+GET https://www.federalregister.gov/api/v1/documents.json?per_page=20&conditions%5Bcfr%5D%5Btitle%5D=8&conditions%5Bcfr%5D%5Bpart%5D=214&conditions%5Bpublication_date%5D%5Bgte%5D=2026-10-27
+
+HTTP 200
+count reported by API: 1   shown: 1
+
+2026-25257 | Rule | 2026-12-11
+   Exercise of Time-Limited Authority To Increase the Fiscal Year 2027 Numerical Limitation for the H-2B Temporary Nonagricultural Worker Program
+   https://www.federalregister.gov/documents/2026/12/11/2026-25257/exercise-of-time-limited-authority-to-increase-the-fiscal-year-2027-numerical-limitation-for-the
+
+# control: the same term search from 2026-07-01 should find the rule itself (published 2026-07-17)
+$ python scripts/fr_search.py --term "2026-14439" --from 2026-07-01
+GET https://www.federalregister.gov/api/v1/documents.json?per_page=20&conditions%5Bterm%5D=2026-14439&conditions%5Bpublication_date%5D%5Bgte%5D=2026-07-01
+
+HTTP 200
+count reported by API: 1   shown: 1
+
+2026-14439 | Rule | 2026-07-17
+   Establishing a Fixed Time Period of Admission and an Extension of Stay Procedure for Nonimmigrant Academic Students, Exchange Visitors, and Representatives of Foreign Information Media
+   https://www.federalregister.gov/documents/2026/07/17/2026-14439/establishing-a-fixed-time-period-of-admission-and-an-extension-of-stay-procedure-for-nonimmigrant

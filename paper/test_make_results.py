@@ -96,6 +96,44 @@ def headline_from_blocked_counts():
 
 
 @test
+def jtr_headline_from_blocked_counts():
+    no_item = ((77, 105), (40, 105), (75, 105))  # closed book, BM25, BM25 + status without the label-answer item
+    a, c = make_results.headline_jtr((77, 120), (40, 120), (90, 120), *no_item)
+    assert a == ("It also cut their accuracy from 64\\% to 33\\%. Status labels on the same passages raised it to "
+                 "75\\%, but without c117, whose label states the answer, to 71\\%, against 73\\% closed book: in the "
+                 "tested setting, the labels mainly repaired errors that search caused.")
+    assert c == ("Without c117, whose label states the answer, accuracy on the blocked items was 38.1\\% (40/105) "
+                 "with BM25, 71.4\\% (75/105) with BM25 + status and 73.3\\% (77/105) closed book. The labels mainly "
+                 "repaired errors that retrieval caused; they did not beat answering from memory.")
+    # labels without the item above closed book: "did not beat" would be false, so nothing is written
+    assert make_results.headline_jtr((77, 120), (40, 120), (90, 120), (77, 105), (40, 105), (80, 105)) == (None, None)
+    assert make_results.headline_jtr((40, 120), (77, 120), (90, 120), *no_item) == (None, None)  # BM25 not below
+    assert make_results.headline_jtr((77, 120), (40, 120), (90, 120), None, (40, 105), (75, 105)) == (None, None)
+
+
+@test
+def item_level_values_on_small_rows():
+    def row(i, split, status, cond, ok, run):
+        item = {"split": split, "rule_status": status, "item_type": "standard", "gold_answer_old": "x"}
+        return {"id": i, "key": "m1", "condition": cond, "run": run, "item": item,
+                "m": {"correct": ok, "outdated": not ok, "parse_ok": True, "premise": "TRUE"}}
+    rows = []
+    for cond in make_results.ORDER:
+        for run in (1, 2, 3):
+            rows.append(row("c001", "core", "in_force", cond, True, run))
+            rows.append(row("c003", "litigation", "blocked", cond, cond != "bm25", run))
+            rows.append(row("c117", "litigation", "blocked", cond, cond in ("bm25_status", "gold") and run < 3, run))
+    values, tabs = make_results.item_level_values(rows, ["m1"], {})
+    assert values["itemmaj-blocked-bm25-kn"] == "0/2"
+    assert values["itemmaj-blocked-bm25status-kn"] == "2/2"  # c117 correct in 2 of 3 runs counts
+    assert values["itemmaj-blockednolabel-closedbook-kn"] == "1/1"
+    assert values["clusterpct-core-closedbook"] == "100.0\\%"
+    assert values["clusterdiff-blockednolabel-closedbook-bm25"].startswith("$-$100.0 points")
+    assert set(tabs) == {"item_level", "blocked_grid", "core_items"}
+    assert make_results.item_level_values(rows, ["m1"], {("m1", "bm25"): ["run 1 not run"]}) == ({}, {})
+
+
+@test
 def legend_reads_in_bar_order():
     # 5 entries in 3 columns: matplotlib fills columns, so this order reads a b c / d e by rows
     assert make_results.legend_row_order(list("abcde"), 3) == list("adbec")
@@ -208,7 +246,7 @@ def counts_on_a_complete_folder():
         assert v["retrieval-blocked-court-items"] in ("0", "1")  # counted from the real retrieval of C
         # second review: labels vs closed book on blocked non-operative answers (C: 3/3 closed book, 0/3 labels)
         assert v["nonop-blocked-status-vs-closedbook"] == ("0.0\\% (0/3), against 100.0\\% (3/3) closed book "
-                                                           "(Table~\\ref{tab:nonop})")
+                                                           "(Figure~\\ref{fig:nonop})")
         assert v["handcheck-agree-first"].isdigit()
         assert v["core-unchanged-sentence"] == ""  # m-full: 33.3% with BM25, 100.0% with labels
         assert "gold-drop-sentence" not in v  # c120 is not in this folder
@@ -315,6 +353,16 @@ def partial_cells():
         with contextlib.redirect_stdout(io.StringIO()):
             gaps, _ = make_results.main(logs=logs, models=("m-full",), out=out, n=4, fig_ymax=100)
         assert gaps[("m-full", "gold")] == [f"run {k} has 3 of 4 samples" for k in (1, 2, 3)]
+
+
+@test
+def test_missing_inputs():
+    # every input is there in the project; a missing one is named, relative to the project root
+    assert make_results.missing_inputs() == []
+    with tempfile.TemporaryDirectory() as d:
+        gone = make_results.missing_inputs(logs=Path(d) / "no_logs",
+                                           inputs=[make_results.ROOT / "items" / "no_such_file.csv"])
+        assert gone[0] == "items/no_such_file.csv" and gone[1].endswith("no_logs")
 
 
 if __name__ == "__main__":

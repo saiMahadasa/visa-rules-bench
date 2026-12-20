@@ -46,7 +46,14 @@ def find_quote(snapshot_file, quote):
     """Chunks of the snapshot's text file that the quote falls in (in file order).
 
     snapshot_file is the item's path under sources/raw/. Raises ValueError if not found.
+    The search is cached (2026-12-05: summarize.load_rows calls it for every reply, and joining a
+    large file's chunks each time took minutes); each call returns a new list.
     """
+    return list(_find_quote(snapshot_file, quote))
+
+
+@lru_cache(maxsize=None)
+def _find_quote(snapshot_file, quote):
     _, chunks, _, _, _ = load()
     text_file = snapshot_file + ".txt"
     in_file = [c for c in chunks if c["text_file"] == text_file]
@@ -61,7 +68,7 @@ def find_quote(snapshot_file, quote):
     if at < 0:
         raise ValueError(f"quote not found in the chunks of {text_file}: {quote[:80]}")
     end = at + len(norm(quote))
-    return [c for s, e, c in spans if s < end and e > at]
+    return tuple(c for s, e, c in spans if s < end and e > at)
 
 
 COURT_ORDER = "manual/court_order_doc51_2026-09-14.pdf"

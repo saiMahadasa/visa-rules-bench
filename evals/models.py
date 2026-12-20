@@ -190,4 +190,9 @@ def cost(price, usage):
         return 0.0
     cached = usage.input_tokens_cache_read or 0
     cache_price = price["cache_read"] if price["cache_read"] is not None else price["input"]
-    return (usage.input_tokens * price["input"] + cached * cache_price + usage.output_tokens * price["output"]) / 1e6
+    # Cache-write tokens (OpenAI reported most of the prompt this way for gpt-6.1-sol on 2026-12-05) are
+    # priced at the input price unless a "cache_write" price is given (Sai, 2026-12-05).
+    written = usage.input_tokens_cache_write or 0
+    write_price = price.get("cache_write") or price["input"]
+    return (usage.input_tokens * price["input"] + cached * cache_price + written * write_price
+            + usage.output_tokens * price["output"]) / 1e6
